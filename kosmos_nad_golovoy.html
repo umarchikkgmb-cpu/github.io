@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космос над головой — справочник ночного неба</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space: #050510;
+            --nebula-purple: #1a0a2e;
+            --star-gold: #ffd700;
+            --star-white: #f0f0f5;
+            --accent-blue: #4a90d9;
+            --card-bg: rgba(255,255,255,0.03);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-space);
+            color: var(--star-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Stars background animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: var(--opacity);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--opacity); transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(5,5,16,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--star-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--star-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--star-gold) 50%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-blue), #6b5ce7);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(74,144,217,0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--star-gold);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            opacity: 0.6;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,215,0,0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(74,144,217,0.15);
+            color: var(--accent-blue);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Events Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .event {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 30px;
+            align-items: start;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .event:hover {
+            border-color: rgba(255,215,0,0.15);
+        }
+
+        .event-date {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--star-gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,215,0,0.05);
+            border-radius: 10px;
+        }
+
+        .event-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .event-content p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .event {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .event-date {
+                text-align: left;
+                display: inline-block;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScroll {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">★ КОСМОС</div>
+        <ul class="nav-links">
+            <li><a href="#about">О проекте</a></li>
+            <li><a href="#objects">Объекты</a></li>
+            <li><a href="#events">События</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>КОСМОС НАД ГОЛОВОЙ</h1>
+        <p>Простой справочник для тех, кто поднимает глаза к небу. Узнай, что светит над тобой сегодня вечером.</p>
+        <a href="#objects" class="btn">Исследовать небо</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">О проекте</h2>
+        <p class="section-subtitle">Почему мы смотрим на звёзды</p>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Ночное небо — это бесплатный планетарий, открытый для каждого. Не нужен телескоп стоимостью с машину, чтобы увидеть кольца Сатурна или полосы Юпитера. Даже невооружённым глазом можно различить тысячи звёзд, следить за планетами и ловить падающие звёзды.</p>
+                <p>«Космос над головой» — это не научный труд и не учебник астрономии. Это просто удобная шпаргалка: что сейчас видно, где искать и что интересного ждёт в ближайшие месяцы. Мы собрали самые яркие объекты, которые доступны каждому, кто выйдет на балкон или за город.</p>
+                <p>Всё, что тебе нужно — тёмное небо, немного терпения и любопытство.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80" alt="Звёздное небо">
+            </div>
+        </div>
+    </section>
+
+    <!-- Objects Section -->
+    <section id="objects">
+        <h2 class="section-title">Объекты неба</h2>
+        <p class="section-subtitle">Яркие цели для наблюдений без телескопа</p>
+        <div class="cards-grid">
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1614730341194-75c607400070?w=600&q=80" alt="Луна">
+                <div class="card-content">
+                    <span class="card-tag">Спутник</span>
+                    <h3>Луна</h3>
+                    <p>Наш ближайший космический сосед. В бинокль видны кратеры, моря и горы. Лучшее время для наблюдений — первая и последняя четверть, когда тени от гор делают рельеф особенно заметным.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=600&q=80" alt="Юпитер">
+                <div class="card-content">
+                    <span class="card-tag">Планета</span>
+                    <h3>Юпитер</h3>
+                    <p>Самая большая планета Солнечной системы. В бинокль виден как яркий диск. Через небольшой телескоп можно разглядеть четыре галилеевых спутника и полосы облаков в атмосфере.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=600&q=80" alt="Сатурн">
+                <div class="card-content">
+                    <span class="card-tag">Планета</span>
+                    <h3>Сатурн</h3>
+                    <p>Король колец. Даже в небольшой телескоп его кольца видны отчётливо — это один из самых впечатляющих объектов для новичка. Выглядит как маленькое ушко в бинокль.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600&q=80" alt="Млечный Путь">
+                <div class="card-content">
+                    <span class="card-tag">Галактика</span>
+                    <h3>Млечный Путь</h3>
+                    <p>Наша родная галактика. Видна как мутная полоса, пересекающая небо. Лучше всего наблюдать летом, подальше от городских огней. В ней около 200 миллиардов звёзд.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=600&q=80" alt="Плеяды">
+                <div class="card-content">
+                    <span class="card-tag">Скопление</span>
+                    <h3>Плеяды</h3>
+                    <p>Молодое звёздное скопление в созвездии Тельца. Известно как «Семь сестёр». Невооружённым глазом видно 6-7 звёзд, в бинокль — несколько сотен. Одно из красивейших объектов зимнего неба.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-image" src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?w=600&q=80" alt="Орион">
+                <div class="card-content">
+                    <span class="card-tag">Созвездие</span>
+                    <h3>Орион</h3>
+                    <p>Самое узнаваемое созвездие. Три яркие звезды образуют «Пояс Ориона». Ниже пояса — туманность Ориона, в которой рождаются новые звёзды. Видна даже в городе.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+        <h2 class="section-title">Календарь событий</h2>
+        <p class="section-subtitle">Что ждёт нас в ближайшие месяцы</p>
+        <div class="timeline">
+
+            <div class="event">
+                <div class="event-date">12 ОКТ<br>2026</div>
+                <div class="event-content">
+                    <h3>Метеорный поток Ориониды</h3>
+                    <p>Остатки кометы Галлея входят в атмосферу Земли. В час можно увидеть до 20 «падающих звёзд». Лучшее время — после полуночи, когда радиант поднимается высоко. Не нужен никакой инструмент — просто ляг на шезлонг и смотри в небо.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">17 НОЯ<br>2026</div>
+                <div class="event-content">
+                    <h3>Метеорный поток Леониды</h3>
+                    <p>Хотя пик активности уже прошёл после грандиозного шторма 1966 года, Леониды всё ещё радуют 10-15 метеорами в час. Их особенность — очень быстрые и яркие следы в небе.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">13 ДЕК<br>2026</div>
+                <div class="event-content">
+                    <h3>Метеорный поток Геминиды</h3>
+                    <p>Самый надёжный и щедрый поток года — до 120 метеоров в час в пике. Источник — астероид Фаэтон, а не комета, что делает Геминиды уникальными. Главный звёздный дождь года.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">3 ЯНВ<br>2027</div>
+                <div class="event-content">
+                    <h3>Квадрантиды</h3>
+                    <p>Первый метеорный поток года и один из самых интенсивных — до 100 метеоров в час. Правда, пик длится всего несколько часов, так что нужно ловить момент. Радиант находится в созвездии Волопаса.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">МАРТ<br>2027</div>
+                <div class="event-content">
+                    <h3>Соединение Венеры и Юпитера</h3>
+                    <p>Две самые яркие планеты вечернего неба сойдутся на расстоянии менее градуса друг от друга. Это будет выглядеть как пара близких ярких «звёзд» — красивейшее зрелище, видимое невооружённым глазом.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Космос над головой. Сделано с любопытством к звёздам.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Все фото — Unsplash. Тексты — для образовательных целей.</p>
+    </footer>
+
+    <script>
+        // Generate random stars
+        const starsContainer = document.getElementById('stars');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
